@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "There are five distinct vertices and the two modular neighbors are distinct, including at the wrap between zero and four. Lean adds the unique zero-size array.",
+      "clause": "five-cycle",
+      "conclusion": "The two graded families in the conclusion use the same five-cycle, including the graph underlying the permutation generators.",
+      "definitions": "SimpleGraph.cycleGraph 5 has vertex type Fin 5. Its two neighbors are the predecessor and successor modulo five.",
+      "dependencies": "Definition 3.1 identifies the external size with the vertex count. Section 4.1 names the five-cycle as a candidate.",
+      "hypotheses": "The finite simple five-cycle fixes the external size. The paper allows any positive finite internal size.",
+      "nonvacuity": "The external identity permutation defines a graph quantum permutation array at every positive size, with identity blocks on the diagonal.",
+      "quantifiers": "C5 is fixed before quantifying over sizes. The vertices independently range over all five residues.",
+      "scope_and_credit": "Francesca La Piana names C5 in a conjecture about various graphs. The frozen proposition fixes its five-cycle case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At internal size zero the unique complex empty block is both positive semidefinite and the identity, so both sums equal the identity.",
+      "clause": "magic-square-relations",
+      "conclusion": "The predicate encodes block positivity and both identity-sum relations from Definition 2.1 at the specified size.",
+      "definitions": "Each block is a complex matrix with two Fin s indices. Positivity gives Hermitian blocks and the typed matrix 1 is I_s.",
+      "dependencies": "The graph predicate uses the basic predicate directly. Definition 3.2 applies graph adjacency to the magic squares from Definition 2.1.",
+      "hypotheses": "Graph magic-square membership requires all three ordinary magic-square conditions and the adjacency condition in the next clause.",
+      "nonvacuity": "The diagonal array with I_s on the diagonal and zero elsewhere obeys both identity sums and block positivity at every positive size.",
+      "quantifiers": "Each block is tested for positivity. Each row and each column independently satisfies its own identity-sum equation.",
+      "scope_and_credit": "These are La Piana’s finite-dimensional complex magic-square conditions, with external size fixed by the five-cycle.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Cyclic indexing includes the wrap between zero and four. At internal size zero both sides are the unique empty block.",
+      "clause": "adjacency-commutation",
+      "conclusion": "Membership in M requires the exact block equation from Definition 3.1 with the two neighbor sets of the five-cycle substituted.",
+      "definitions": "The left filter gives X_{i,j-1} and X_{i,j+1}. The right filter gives X_{i-1,j} and X_{i+1,j}. Subscripts are modulo five.",
+      "dependencies": "The explicit source block equation fixes the placement of the two adjacency filters and the unchanged block indices.",
+      "hypotheses": "The underlying array satisfies the magic-square relations. Both filters use adjacency of the same finite simple undirected graph.",
+      "nonvacuity": "For the external identity array each side gives I_s when the two vertices are adjacent and zero otherwise, by adjacency symmetry.",
+      "quantifiers": "The equality is required at each ordered vertex pair. Each sum ranges over every neighbor of the indicated vertex.",
+      "scope_and_credit": "La Piana’s graph condition concerns the adjacency action. The separate family C tests pairwise commutation between different blocks.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero block and the identity block are projections. They coincide at internal size zero, yielding the unique empty-block array there.",
+      "clause": "projection-blocks",
+      "conclusion": "The graph quantum permutation family consists of precisely the graph quantum magic squares with orthogonal projection blocks.",
+      "definitions": "The source chain gives two equations on the same block. Lean uses matrix multiplication for idempotence and conjugate transpose for self-adjointness.",
+      "dependencies": "Definition 3.2 defines P from M and the two projection conditions, consistent with the PVM convention before Definition 2.1.",
+      "hypotheses": "The blocks already form a graph quantum magic square, with the positivity, identity sums and adjacency equation retained.",
+      "nonvacuity": "The external identity permutation with diagonal blocks I_s and off-diagonal blocks zero satisfies both projection equations and the graph relations.",
+      "quantifiers": "Idempotence and self-adjointness are required for every vertex pair at each internal size.",
+      "scope_and_credit": "The projection family follows La Piana’s Definition 3.2. Her subfamily C additionally requires the different blocks to commute with one another.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Inputs of size zero contribute zero to both sums. An empty family cannot satisfy the identity normalization at a positive output size.",
+      "clause": "matrix-convex-combinations",
+      "conclusion": "The blockwise sum of V_l^* X_{ij}^{(l)} V_l over the finite index belongs to the candidate family at the common level t.",
+      "definitions": "Each coefficient V_l has s_l rows and t columns. Its conjugate transpose appears on the left in every term and the resulting block has size t by t.",
+      "dependencies": "Definition 2.3 gives normalized blockwise combinations. The coefficient matrix types enforce both input and output dimensions.",
+      "hypotheses": "Every input belongs to the candidate family at its own size. The sum of the products V_l^* V_l equals the output identity I_t.",
+      "nonvacuity": "Using one input at level t and coefficient I_t satisfies normalization and returns that input at its own level.",
+      "quantifiers": "The closure test ranges over all finite families, independently varying input sizes, all output sizes and all coefficient matrices of the specified shapes.",
+      "scope_and_credit": "La Piana’s matrix convexity permits arbitrary finite normalized sums and different sizes for individual inputs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Hermitian block arrays form a graded matrix-convex family containing P. Intersecting any candidate family with it preserves closure and all generators.",
+      "clause": "smallest-hull",
+      "conclusion": "This intersection is the smallest graded matrix-convex family containing the graph quantum permutation matrices, as required by Definition 2.3.",
+      "definitions": "The membership predicate is a levelwise intersection. Intersections preserve closure under the prescribed combinations and contain all the generators.",
+      "dependencies": "Definition 2.3 gives the minimum containing family, and section 3.1 applies this construction to graph quantum permutation matrices.",
+      "hypotheses": "An eligible family must satisfy the normalized combination rule and contain the generator family at each internal size.",
+      "nonvacuity": "The full ambient family is eligible, and the intersection contains every generator, including the external identity permutation at each level.",
+      "quantifiers": "At a fixed level the hull tests every graded matrix-convex family containing the generators at every level.",
+      "scope_and_credit": "The paper and frozen target use the whole graded permutation family as generators, including arbitrary positive internal sizes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At internal size zero the two levels contain the same single empty-block array, so the added universal case holds automatically.",
+      "clause": "all-level-inclusion",
+      "conclusion": "This conjunct states the containment part of proper inclusion of graded families, with the hull on the smaller side.",
+      "definitions": "The left set is the permutation hull and the right set is the graph quantum magic-square level for the identical graph.",
+      "dependencies": "Positivity survives conjugation, normalization preserves identity sums, and linearity preserves adjacency. Those conditions make M a matrix-convex superfamily of P.",
+      "hypotheses": "An arbitrary array satisfies full hull membership at the specified level. Both families use the same fixed five-cycle.",
+      "nonvacuity": "The hull contains the external identity array at every level, so the inclusion concerns populated sets.",
+      "quantifiers": "At every internal size, every array in the hull belongs to the graph quantum magic-square family at that same size.",
+      "scope_and_credit": "The inclusion is part of the five-cycle specialization of section 4.1. The fixed TrureTuring result formally supplies this conjunct.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero internal size cannot witness separation because the two levels coincide. Zero-size inputs contribute zero at positive output.",
+      "clause": "strictness-witness",
+      "conclusion": "The separating array makes the graded containment proper, giving a negative answer to Question 1.3 for the five-cycle.",
+      "definitions": "The witness belongs to the graph quantum magic-square family and lies outside the same-level component of the full hull.",
+      "dependencies": "The witness refers to the same graph, family and hull as the inclusion conjunct. The pinned TrureTuring theorem supplies both parts.",
+      "hypotheses": "The graph remains fixed to C5 and the full excluded hull permits arbitrary finite input sizes and normalized coefficients.",
+      "nonvacuity": "The fixed theorem uses a graph quantum magic square of internal size two and proves its exclusion from the entire hull.",
+      "quantifiers": "The second conjunct chooses one internal size and one array of that size. The first conjunct ranges over all levels.",
+      "scope_and_credit": "La Piana’s Theorem 3.3 handles C4. The fixed TrureTuring declaration proves the C5 case named in section 4.1.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "18291b9eb848250bae09c22a382807ab8952d1c2e55310efc45e95c4eed8338d",
+  "repository": "lean4human/L4H-20261210-042423-F51C-C5QuantumBirkhoffVonNeumann",
+  "reviewer_operation": "site-review-qDCVJHYsZEk5CA4S444aE442jwD2qYUV4_ZDJTUE1jw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen source fixes the five-cycle and the positive complex block sizes. It requires block positivity, both magic sums, the adjacency equation and the projection generator family. It specifies the normalized finite blockwise combination operation and the smallest containing family, then asks for universal containment and existential separation for the fixed graph. The clause rows trace every obligation into the target. The extra zero level is a shared singleton, and zero-size inputs contribute zero to positive-level combinations. The Hermitian ambient family is matrix convex and contains the generators, so restricting any candidate superfamily to it preserves the hull. The conjunction captures the named five-cycle specialization of section 4.1 in the setting of Question 1.3.",
+  "source_digest": "b24581595ac2d1c8131518bedf3725f70949335afe0e275b28d0de1f3beb6b1f",
+  "target_id": "proposition"
+}

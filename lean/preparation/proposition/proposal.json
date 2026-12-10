@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Adjacency in $C_5$ is given by adding or subtracting $1$ modulo $5$. The graph and external size $5$ are fixed, while all finite positive internal sizes are allowed. In Lean the internal sizes also include $0$, where each family and the hull have just the unique empty-block array.",
+      "id": "five-cycle",
+      "lean_fragment": "(∀ s, laPianaC5MatrixConvexHull (laPianaC5PermutationMatrices (SimpleGraph.cycleGraph 5)) s ⊆\n    laPianaC5MagicSquares (SimpleGraph.cycleGraph 5) s) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $C_5$ be the cycle on $\\mathbb{Z}/5\\mathbb{Z}$. For each positive integer $s$, let $\\mathcal{M}^{(C_5)}_s$ consist of arrays $X=(X_{ij})_{i,j\\in\\mathbb{Z}/5\\mathbb{Z}}$ with positive semidefinite complex $s\\times s$ blocks. Require that every row and column sums to $I_s$",
+      "id": "magic-square-relations",
+      "lean_fragment": "def laPianaC5IsQMS {n s : ℕ} (A : Fin n → Fin n → Matrix (Fin s) (Fin s) ℂ) : Prop :=\n  (∀ i j, (A i j).PosSemidef) ∧\n    (∀ i, ∑ k, A i k = 1) ∧\n    (∀ j, ∑ k, A k j = 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nX_{i,j-1}+X_{i,j+1}=X_{i-1,j}+X_{i+1,j}\n\\qquad\\text{for all }i,j.\n$$",
+      "id": "adjacency-commutation",
+      "lean_fragment": "def laPianaC5IsGraphQMS {n s : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]\n    (X : Fin n → Fin n → Matrix (Fin s) (Fin s) ℂ) : Prop :=\n  laPianaC5IsQMS X ∧ ∀ i j,\n    ∑ k ∈ Finset.univ.filter (G.Adj · j), X i k =\n      ∑ k ∈ Finset.univ.filter (G.Adj · i), X k j\n\ndef laPianaC5MagicSquares {n : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]\n    (s : ℕ) : Set (Fin n → Fin n → Matrix (Fin s) (Fin s) ℂ) :=\n  {X | laPianaC5IsGraphQMS G X}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathcal{P}^{(C_5)}_s$ be the subset in which every block is an orthogonal projection, so $X_{ij}^2=X_{ij}=X_{ij}^*$.",
+      "id": "projection-blocks",
+      "lean_fragment": "def laPianaC5PermutationMatrices {n : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]\n    (s : ℕ) : Set (Fin n → Fin n → Matrix (Fin s) (Fin s) ℂ) :=\n  {X | laPianaC5IsGraphQMS G X ∧ ∀ i j, X i j * X i j = X i j ∧ (X i j)ᴴ = X i j}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If each member of a finite family $X^{(\\ell)}$ belongs to level $s_\\ell$ of this family and the matrices $V_\\ell\\in\\mathbb{C}^{s_\\ell\\times t}$ satisfy $\\sum_\\ell V_\\ell^*V_\\ell=I_t$, then the resulting array with blocks $\\sum_\\ell V_\\ell^* X_{ij}^{(\\ell)} V_\\ell$ belongs to level $t$ of the same family.",
+      "id": "matrix-convex-combinations",
+      "lean_fragment": "def laPianaC5IsMatrixConvex {n : ℕ}\n    (R : (s : ℕ) → Set (Fin n → Fin n → Matrix (Fin s) (Fin s) ℂ)) : Prop :=\n  ∀ (k : ℕ) (sz : Fin k → ℕ)\n      (A : (l : Fin k) → Fin n → Fin n → Matrix (Fin (sz l)) (Fin (sz l)) ℂ),\n    (∀ l, A l ∈ R (sz l)) →\n      ∀ (t : ℕ) (V : (l : Fin k) → Matrix (Fin (sz l)) (Fin t) ℂ),\n        ∑ l, (V l)ᴴ * V l = 1 →\n          (fun i j => ∑ l, (V l)ᴴ * A l i j * V l) ∈ R t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the family $\\mathcal{P}^{(C_5)}=(\\mathcal{P}^{(C_5)}_s)_{s\\ge 1}$, let $\\operatorname{mconv}(\\mathcal{P}^{(C_5)})$ be the smallest graded family containing it and closed under the following combinations.",
+      "id": "smallest-hull",
+      "lean_fragment": "def laPianaC5MatrixConvexHull {n : ℕ}\n    (S : (s : ℕ) → Set (Fin n → Fin n → Matrix (Fin s) (Fin s) ℂ))\n    (s : ℕ) : Set (Fin n → Fin n → Matrix (Fin s) (Fin s) ℂ) :=\n  {X | ∀ R : (t : ℕ) → Set (Fin n → Fin n → Matrix (Fin t) (Fin t) ℂ),\n    laPianaC5IsMatrixConvex R → (∀ t, S t ⊆ R t) → X ∈ R s}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $\\operatorname{mconv}(\\mathcal{P}^{(C_5)})_s\\subseteq\\mathcal{M}^{(C_5)}_s$ for every $s\\ge 1$",
+      "id": "all-level-inclusion",
+      "lean_fragment": "(∀ s, laPianaC5MatrixConvexHull (laPianaC5PermutationMatrices (SimpleGraph.cycleGraph 5)) s ⊆\n    laPianaC5MagicSquares (SimpleGraph.cycleGraph 5) s) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and that for some $s\\ge 1$ there is an $X\\in\\mathcal{M}^{(C_5)}_s$ outside $\\operatorname{mconv}(\\mathcal{P}^{(C_5)})_s$.",
+      "id": "strictness-witness",
+      "lean_fragment": "∃ s, ∃ X ∈ laPianaC5MagicSquares (SimpleGraph.cycleGraph 5) s,\n    X ∉ laPianaC5MatrixConvexHull (laPianaC5PermutationMatrices (SimpleGraph.cycleGraph 5)) s",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8238fac0c4aa1b430ba9fedd79d358d66d36afbe",
+  "reading": {
+    "en": {
+      "contribution": "The target captures the whole five-cycle case as inclusion at every level and separation from the full hull by a graph quantum magic square at some level.",
+      "credit": "Francesca La Piana posed Question 1.3 and named the five-cycle in section 4.1. Her Theorem 3.3 proves the four-cycle case. The fixed TrureTuring result proves the five-cycle case with a size-two witness.",
+      "motivation": "La Piana asks how adjacency constraints change the quantum Birkhoff–von Neumann property. The five-cycle is a candidate following the four-cycle counterexample.",
+      "statement": "Let $C_5$ be the cycle on $\\mathbb{Z}/5\\mathbb{Z}$. For each positive integer $s$, let $\\mathcal{M}^{(C_5)}_s$ consist of arrays $X=(X_{ij})_{i,j\\in\\mathbb{Z}/5\\mathbb{Z}}$ with positive semidefinite complex $s\\times s$ blocks. Require that every row and column sums to $I_s$ and that\n$$\nX_{i,j-1}+X_{i,j+1}=X_{i-1,j}+X_{i+1,j}\n\\qquad\\text{for all }i,j.\n$$\nLet $\\mathcal{P}^{(C_5)}_s$ be the subset in which every block is an orthogonal projection, so $X_{ij}^2=X_{ij}=X_{ij}^*$.\n\nFor the family $\\mathcal{P}^{(C_5)}=(\\mathcal{P}^{(C_5)}_s)_{s\\ge 1}$, let $\\operatorname{mconv}(\\mathcal{P}^{(C_5)})$ be the smallest graded family containing it and closed under the following combinations. If each member of a finite family $X^{(\\ell)}$ belongs to level $s_\\ell$ of this family and the matrices $V_\\ell\\in\\mathbb{C}^{s_\\ell\\times t}$ satisfy $\\sum_\\ell V_\\ell^*V_\\ell=I_t$, then the resulting array with blocks $\\sum_\\ell V_\\ell^* X_{ij}^{(\\ell)} V_\\ell$ belongs to level $t$ of the same family.\n\nProve that $\\operatorname{mconv}(\\mathcal{P}^{(C_5)})_s\\subseteq\\mathcal{M}^{(C_5)}_s$ for every $s\\ge 1$, and that for some $s\\ge 1$ there is an $X\\in\\mathcal{M}^{(C_5)}_s$ outside $\\operatorname{mconv}(\\mathcal{P}^{(C_5)})_s$.",
+      "title": "La Piana’s quantum Birkhoff–von Neumann conjecture for the five-cycle"
+    },
+    "zh": {
+      "contribution": "冻结目标要求五阶循环图在每个内部阶数的包含关系，并要求某个内部阶数有落在整个矩阵凸包之外的图量子幻方。",
+      "credit": "Francesca La Piana 在问题 1.3 提出图版等式问题，在第 4.1 节点名五阶循环图，并在定理 3.3 证明四阶循环图情形。TrureTuring 的固定声明以二阶见证证明五阶循环图情形。",
+      "motivation": "La Piana 提问图的邻接约束如何影响量子 Birkhoff–von Neumann 性质，并在四阶循环图反例之后点名五阶循环图为候选。",
+      "statement": "设 $C_5$ 是顶点集为 $\\mathbb{Z}/5\\mathbb{Z}$ 的五阶循环图。对每个正整数 $s$，令 $\\mathcal{M}^{(C_5)}_s$ 由分块矩阵 $X=(X_{ij})_{i,j\\in\\mathbb{Z}/5\\mathbb{Z}}$ 构成，各块均为 $s\\times s$ 的复半正定矩阵。要求每一行及每一列的块之和均为 $I_s$，并且\n$$\nX_{i,j-1}+X_{i,j+1}=X_{i-1,j}+X_{i+1,j}\n\\qquad\\text{对所有 }i,j.\n$$\n令 $\\mathcal{P}^{(C_5)}_s$ 为其中各块均为正交投影的子集，即 $X_{ij}^2=X_{ij}=X_{ij}^*$。\n\n记 $\\mathcal{P}^{(C_5)}=(\\mathcal{P}^{(C_5)}_s)_{s\\ge 1}$ 的矩阵凸包 $\\operatorname{mconv}(\\mathcal{P}^{(C_5)})$ 为包含该族且对下述运算封闭的最小矩阵族。若对有限族中的每个 $\\ell$，$X^{(\\ell)}$ 属于该矩阵族的层级 $s_\\ell$，且矩阵 $V_\\ell\\in\\mathbb{C}^{s_\\ell\\times t}$ 满足 $\\sum_\\ell V_\\ell^*V_\\ell=I_t$，则以 $\\sum_\\ell V_\\ell^* X_{ij}^{(\\ell)} V_\\ell$ 为各块的矩阵属于同一矩阵族的层级 $t$。\n\n证明对所有 $s\\ge 1$ 都有 $\\operatorname{mconv}(\\mathcal{P}^{(C_5)})_s\\subseteq\\mathcal{M}^{(C_5)}_s$，且存在某个 $s\\ge 1$ 和 $X\\in\\mathcal{M}^{(C_5)}_s$，使得 $X$ 不属于 $\\operatorname{mconv}(\\mathcal{P}^{(C_5)})_s$。",
+      "title": "La Piana 关于五阶循环图的量子 Birkhoff–von Neumann 猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-042423-F51C-C5QuantumBirkhoffVonNeumann",
+  "review_scope": {
+    "boundary_cases": "Lean adjoins the unique zero-dimensional array, which belongs to both families and the hull. Zero-size inputs contribute zero at positive output. Each positive-level eligible family extends to zero by adjoining the single array. Restricting eligible superfamilies to the Hermitian ambient family preserves closure and the generators.",
+    "correspondence": {
+      "conclusion": "The hull is contained in the graph quantum magic-square family at every level, and a graph quantum magic square at some level is outside that hull.",
+      "correspondence": "Finite sums, typed identities, conjugate transpose and set membership encode the frozen source conditions. The two conjuncts express containment and existential separation for the same graph.",
+      "definitions": "Definitions 2.1 and 2.3 give positivity, identity sums, normalized finite blockwise combinations and the smallest hull. Definitions 3.1 and 3.2 give adjacency commutation and the two graded graph families.",
+      "hypotheses": "The graph is the fixed five-cycle. The blocks are finite-dimensional complex matrices. The magic-square conditions, adjacency commutation and projection equations enter through the two family definitions.",
+      "reviewer": "site-review-qDCVJHYsZEk5CA4S444aE442jwD2qYUV4_ZDJTUE1jw",
+      "scope": "The statement is the five-cycle candidate of section 4.1. The Petersen case, the general graph question and the other future directions have separate scopes.",
+      "source_statement": "Section 4.1 on page 20 conjectures strict containment for various graphs and names the five-cycle among the candidates. Question 1.3 on page 3 and its restatement in section 3.1 on page 9 ask the underlying equality question."
+    },
+    "dependencies": "The frozen target uses Mathlib finite matrices and the decidable cycle graph. Definitions 2.1, 2.3, 3.1 and 3.2 establish the source conditions. The proof citation imports the fixed TrureTuring result for the same target.",
+    "domains": "The vertices are the five cyclic residues represented by Fin 5. Blocks have two Fin s indices and complex entries. A coefficient V_l has s_l rows and t columns.",
+    "nonvacuity": "The external identity permutation has diagonal blocks I_s and off-diagonal blocks zero. It satisfies all graph and projection conditions and belongs to P, M and the hull at each positive level.",
+    "preparer": "site-publication-8238fac0c4aa1b430ba9fedd79d358d66d36afbe",
+    "reviewer": "site-review-qDCVJHYsZEk5CA4S444aE442jwD2qYUV4_ZDJTUE1jw",
+    "source_sha256": "b24581595ac2d1c8131518bedf3725f70949335afe0e275b28d0de1f3beb6b1f",
+    "target_digest": "3be50b12af44cfa3bab2e85edd2bda95d82f1a3e8ca40413fe233b53ba997dde"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Francesca La Piana"
+    ],
+    "locator": "arXiv:2512.08797v3, §4.1 (p. 20), the unnumbered strict-containment conjecture for the named candidate C₅, and Question 1.3 (p. 3). Definitions 2.1 (p. 4), 2.3 (p. 5) and 3.1–3.2 (pp. 8–9) specify the objects and the hull.",
+    "path": "README.md",
+    "prior_credit": "La Piana proves the C₄ case in Theorem 3.3. TrureTuring proves the C₅ case at revision 60e05b8f00446405fcf3d4251896a4c004852ef7 via D5.S3.Quantum.LaPianaGraphQuantumMagicSquares.result, with a witness of internal size 2.",
+    "revision": "8238fac0c4aa1b430ba9fedd79d358d66d36afbe",
+    "sha256": "b24581595ac2d1c8131518bedf3725f70949335afe0e275b28d0de1f3beb6b1f"
+  },
+  "source_digest": "b24581595ac2d1c8131518bedf3725f70949335afe0e275b28d0de1f3beb6b1f",
+  "sources": {
+    "README.md": {
+      "sha256": "b24581595ac2d1c8131518bedf3725f70949335afe0e275b28d0de1f3beb6b1f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped ComplexOrder MatrixOrder Matrix.Norms.L2Operator\n\ndef laPianaC5IsQMS {n s : ℕ} (A : Fin n → Fin n → Matrix (Fin s) (Fin s) ℂ) : Prop :=\n  (∀ i j, (A i j).PosSemidef) ∧\n    (∀ i, ∑ k, A i k = 1) ∧\n    (∀ j, ∑ k, A k j = 1)\n\ndef laPianaC5IsGraphQMS {n s : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]\n    (X : Fin n → Fin n → Matrix (Fin s) (Fin s) ℂ) : Prop :=\n  laPianaC5IsQMS X ∧ ∀ i j,\n    ∑ k ∈ Finset.univ.filter (G.Adj · j), X i k =\n      ∑ k ∈ Finset.univ.filter (G.Adj · i), X k j\n\ndef laPianaC5MagicSquares {n : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]\n    (s : ℕ) : Set (Fin n → Fin n → Matrix (Fin s) (Fin s) ℂ) :=\n  {X | laPianaC5IsGraphQMS G X}\n\ndef laPianaC5PermutationMatrices {n : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]\n    (s : ℕ) : Set (Fin n → Fin n → Matrix (Fin s) (Fin s) ℂ) :=\n  {X | laPianaC5IsGraphQMS G X ∧ ∀ i j, X i j * X i j = X i j ∧ (X i j)ᴴ = X i j}\n\ndef laPianaC5IsMatrixConvex {n : ℕ}\n    (R : (s : ℕ) → Set (Fin n → Fin n → Matrix (Fin s) (Fin s) ℂ)) : Prop :=\n  ∀ (k : ℕ) (sz : Fin k → ℕ)\n      (A : (l : Fin k) → Fin n → Fin n → Matrix (Fin (sz l)) (Fin (sz l)) ℂ),\n    (∀ l, A l ∈ R (sz l)) →\n      ∀ (t : ℕ) (V : (l : Fin k) → Matrix (Fin (sz l)) (Fin t) ℂ),\n        ∑ l, (V l)ᴴ * V l = 1 →\n          (fun i j => ∑ l, (V l)ᴴ * A l i j * V l) ∈ R t\n\ndef laPianaC5MatrixConvexHull {n : ℕ}\n    (S : (s : ℕ) → Set (Fin n → Fin n → Matrix (Fin s) (Fin s) ℂ))\n    (s : ℕ) : Set (Fin n → Fin n → Matrix (Fin s) (Fin s) ℂ) :=\n  {X | ∀ R : (t : ℕ) → Set (Fin n → Fin n → Matrix (Fin t) (Fin t) ℂ),\n    laPianaC5IsMatrixConvex R → (∀ t, S t ⊆ R t) → X ∈ R s}\n\ndef wishpool_target_prop : Prop :=\n  (∀ s, laPianaC5MatrixConvexHull (laPianaC5PermutationMatrices (SimpleGraph.cycleGraph 5)) s ⊆\n    laPianaC5MagicSquares (SimpleGraph.cycleGraph 5) s) ∧\n  ∃ s, ∃ X ∈ laPianaC5MagicSquares (SimpleGraph.cycleGraph 5) s,\n    X ∉ laPianaC5MatrixConvexHull (laPianaC5PermutationMatrices (SimpleGraph.cycleGraph 5)) s\n",
+    "state": "preparing",
+    "target_digest": "3be50b12af44cfa3bab2e85edd2bda95d82f1a3e8ca40413fe233b53ba997dde"
+  },
+  "target_id": "proposition"
+}
