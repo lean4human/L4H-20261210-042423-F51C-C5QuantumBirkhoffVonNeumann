@@ -24,6 +24,30 @@
           "value": "五阶循环图的量子自同构群等于其经典自同构群。本题考察该图的量子 Birkhoff–von Neumann 性质，即使允许对任意有限内部阶数的图量子置换矩阵作归一化矩阵凸组合，仍有图量子幻方无法由这些组合得到。"
         }
       },
+      "review": {
+        "boundary_cases": "Lean adjoins the unique zero-dimensional array, which belongs to both families and the hull. Zero-size inputs contribute zero at positive output. Each positive-level eligible family extends to zero by adjoining the single array. Restricting eligible superfamilies to the Hermitian ambient family preserves closure and the generators.",
+        "correspondence": {
+          "conclusion": "The hull is contained in the graph quantum magic-square family at every level, and a graph quantum magic square at some level is outside that hull.",
+          "correspondence": "Finite sums, typed identities, conjugate transpose and set membership encode the frozen source conditions. The two conjuncts express containment and existential separation for the same graph.",
+          "definitions": "Definitions 2.1 and 2.3 give positivity, identity sums, normalized finite blockwise combinations and the smallest hull. Definitions 3.1 and 3.2 give adjacency commutation and the two graded graph families.",
+          "hypotheses": "The graph is the fixed five-cycle. The blocks are finite-dimensional complex matrices. The magic-square conditions, adjacency commutation and projection equations enter through the two family definitions.",
+          "reviewer": "site-review-qDCVJHYsZEk5CA4S444aE442jwD2qYUV4_ZDJTUE1jw",
+          "scope": "The statement is the five-cycle candidate of section 4.1. The Petersen case, the general graph question and the other future directions have separate scopes.",
+          "source_statement": "Section 4.1 on page 20 conjectures strict containment for various graphs and names the five-cycle among the candidates. Question 1.3 on page 3 and its restatement in section 3.1 on page 9 ask the underlying equality question."
+        },
+        "dependencies": "The frozen target uses Mathlib finite matrices and the decidable cycle graph. Definitions 2.1, 2.3, 3.1 and 3.2 establish the source conditions. The proof citation imports the fixed TrureTuring result for the same target.",
+        "domains": "The vertices are the five cyclic residues represented by Fin 5. Blocks have two Fin s indices and complex entries. A coefficient V_l has s_l rows and t columns.",
+        "evidence": {
+          "audit_sha256": "98195f88abfbf20a86d6c78ad0f5de77d6251b8ae5d34e24759f82aa93edf838",
+          "owner_pull_request": 1,
+          "proposal_sha256": "18291b9eb848250bae09c22a382807ab8952d1c2e55310efc45e95c4eed8338d"
+        },
+        "nonvacuity": "The external identity permutation has diagonal blocks I_s and off-diagonal blocks zero. It satisfies all graph and projection conditions and belongs to P, M and the hull at each positive level.",
+        "preparer": "site-publication-8238fac0c4aa1b430ba9fedd79d358d66d36afbe",
+        "reviewer": "site-review-qDCVJHYsZEk5CA4S444aE442jwD2qYUV4_ZDJTUE1jw",
+        "source_sha256": "b24581595ac2d1c8131518bedf3725f70949335afe0e275b28d0de1f3beb6b1f",
+        "target_digest": "3be50b12af44cfa3bab2e85edd2bda95d82f1a3e8ca40413fe233b53ba997dde"
+      },
       "source": {
         "authors": [
           "Francesca La Piana"
@@ -34,7 +58,7 @@
         "revision": "8238fac0c4aa1b430ba9fedd79d358d66d36afbe",
         "sha256": "b24581595ac2d1c8131518bedf3725f70949335afe0e275b28d0de1f3beb6b1f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3be50b12af44cfa3bab2e85edd2bda95d82f1a3e8ca40413fe233b53ba997dde"
     }
   }
