@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-042423-F51C-C5QuantumBirkhoffVonNeumann",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $C_5$ be the cycle on $\\mathbb{Z}/5\\mathbb{Z}$. For each positive integer $s$, let $\\mathcal{M}^{(C_5)}_s$ consist of arrays $X=(X_{ij})_{i,j\\in\\mathbb{Z}/5\\mathbb{Z}}$ with positive semidefinite complex $s\\times s$ blocks. Require that every row and column sums to $I_s$ and that\n$$\nX_{i,j-1}+X_{i,j+1}=X_{i-1,j}+X_{i+1,j}\n\\qquad\\text{for all }i,j.\n$$\nLet $\\mathcal{P}^{(C_5)}_s$ be the subset in which every block is an orthogonal projection, so $X_{ij}^2=X_{ij}=X_{ij}^*$.\n\nFor the family $\\mathcal{P}^{(C_5)}=(\\mathcal{P}^{(C_5)}_s)_{s\\ge 1}$, let $\\operatorname{mconv}(\\mathcal{P}^{(C_5)})$ be the smallest graded family containing it and closed under the following combinations. If each member of a finite family $X^{(\\ell)}$ belongs to level $s_\\ell$ of this family and the matrices $V_\\ell\\in\\mathbb{C}^{s_\\ell\\times t}$ satisfy $\\sum_\\ell V_\\ell^*V_\\ell=I_t$, then the resulting array with blocks $\\sum_\\ell V_\\ell^* X_{ij}^{(\\ell)} V_\\ell$ belongs to level $t$ of the same family.\n\nProve that $\\operatorname{mconv}(\\mathcal{P}^{(C_5)})_s\\subseteq\\mathcal{M}^{(C_5)}_s$ for every $s\\ge 1$, and that for some $s\\ge 1$ there is an $X\\in\\mathcal{M}^{(C_5)}_s$ outside $\\operatorname{mconv}(\\mathcal{P}^{(C_5)})_s$.",
+          "title": "La Piana’s quantum Birkhoff–von Neumann conjecture for the five-cycle",
+          "value": "This case tests the quantum Birkhoff–von Neumann property for the five-cycle, a graph with only classical quantum automorphisms. Its graph quantum magic squares admit a separation from all normalized compressions of graph quantum permutation matrices, even when those inputs have arbitrary finite internal sizes."
+        },
+        "zh": {
+          "statement": "设 $C_5$ 是顶点集为 $\\mathbb{Z}/5\\mathbb{Z}$ 的五阶循环图。对每个正整数 $s$，令 $\\mathcal{M}^{(C_5)}_s$ 由分块矩阵 $X=(X_{ij})_{i,j\\in\\mathbb{Z}/5\\mathbb{Z}}$ 构成，各块均为 $s\\times s$ 的复半正定矩阵。要求每一行及每一列的块之和均为 $I_s$，并且\n$$\nX_{i,j-1}+X_{i,j+1}=X_{i-1,j}+X_{i+1,j}\n\\qquad\\text{对所有 }i,j.\n$$\n令 $\\mathcal{P}^{(C_5)}_s$ 为其中各块均为正交投影的子集，即 $X_{ij}^2=X_{ij}=X_{ij}^*$。\n\n记 $\\mathcal{P}^{(C_5)}=(\\mathcal{P}^{(C_5)}_s)_{s\\ge 1}$ 的矩阵凸包 $\\operatorname{mconv}(\\mathcal{P}^{(C_5)})$ 为包含该族且对下述运算封闭的最小矩阵族。若对有限族中的每个 $\\ell$，$X^{(\\ell)}$ 属于该矩阵族的层级 $s_\\ell$，且矩阵 $V_\\ell\\in\\mathbb{C}^{s_\\ell\\times t}$ 满足 $\\sum_\\ell V_\\ell^*V_\\ell=I_t$，则以 $\\sum_\\ell V_\\ell^* X_{ij}^{(\\ell)} V_\\ell$ 为各块的矩阵属于同一矩阵族的层级 $t$。\n\n证明对所有 $s\\ge 1$ 都有 $\\operatorname{mconv}(\\mathcal{P}^{(C_5)})_s\\subseteq\\mathcal{M}^{(C_5)}_s$，且存在某个 $s\\ge 1$ 和 $X\\in\\mathcal{M}^{(C_5)}_s$，使得 $X$ 不属于 $\\operatorname{mconv}(\\mathcal{P}^{(C_5)})_s$。",
+          "title": "La Piana 关于五阶循环图的量子 Birkhoff–von Neumann 猜想",
+          "value": "五阶循环图的量子自同构群等于其经典自同构群。本题考察该图的量子 Birkhoff–von Neumann 性质，即使允许对任意有限内部阶数的图量子置换矩阵作归一化矩阵凸组合，仍有图量子幻方无法由这些组合得到。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Francesca La Piana"
+        ],
+        "locator": "arXiv:2512.08797v3, §4.1 (p. 20), the unnumbered strict-containment conjecture for the named candidate C₅, and Question 1.3 (p. 3). Definitions 2.1 (p. 4), 2.3 (p. 5) and 3.1–3.2 (pp. 8–9) specify the objects and the hull.",
+        "path": "README.md",
+        "prior_credit": "La Piana proves the C₄ case in Theorem 3.3. TrureTuring proves the C₅ case at revision 60e05b8f00446405fcf3d4251896a4c004852ef7 via D5.S3.Quantum.LaPianaGraphQuantumMagicSquares.result, with a witness of internal size 2.",
+        "revision": "8238fac0c4aa1b430ba9fedd79d358d66d36afbe",
+        "sha256": "b24581595ac2d1c8131518bedf3725f70949335afe0e275b28d0de1f3beb6b1f"
+      },
+      "state": "preparing",
+      "target_digest": "3be50b12af44cfa3bab2e85edd2bda95d82f1a3e8ca40413fe233b53ba997dde"
+    }
+  }
 }
